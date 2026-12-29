@@ -1,0 +1,214 @@
+{
+  "soc": "sm8650",
+  "silicon": "Sm8650",
+  "device": "xiaomi-aurora",
+  "product_tag": "AURORA",
+  "aliases": [
+    "aurora",
+    "24031PN0DC",
+    "24030PN60G",
+    "Xiaomi 14 Ultra",
+    "xiaomi-aurora"
+  ],
+  "package": "LanaiPkg",
+  "platform_build_script": "Platforms/LanaiPkg/PlatformBuildNoSb.py",
+  "fd_filename": "SM8650_EFI.fd",
+  "silicon_seed_from": "git_checkout",
+  "extra_submodules": [],
+  "bootshim": {
+    "mode": "default",
+    "uefi_base": "0xFF300000",
+    "uefi_size": "0x00400000",
+    "custom_src": null
+  },
+  "bootimg": {
+    "header_version": 4,
+    "pagesize": 4096,
+    "os_version": "13.0.0",
+    "os_patch_level": "2023-04-01",
+    "payload_mode": "postbuild_bootpayload",
+    "append_dtb": null,
+    "output_image_name": "uefi_aurora_nosb_v4.img",
+    "intermediate_fd_name": "SM8650_EFI_AURORA_NOSB.fd",
+    "intermediate_dtb": {
+      "src": "Platforms/LanaiPkg/Device/xiaomi-aurora/DeviceTreeBlob/Android/android-aurora.dtb",
+      "dst": "aurora_sm8650.dtb"
+    }
+  },
+  "oem_profile": {
+    "library": "xiaomi",
+    "has_oemowninfo": false,
+    "has_rpmb_region": false,
+    "has_boardid_dxe": false,
+    "has_bl_unlock_sn": false,
+    "wifi_only_no_imei": false,
+    "has_xiaomi_miproduct_noavb_patch": true,
+    "supports_no_avb": true,
+    "fastboot_hotkey": "vol_up_down",
+    "boot_hw_wdog_guard": true
+  },
+  "firmware_extract": {
+    "baseline_version": "OS4.0.2.0.XNACNXM",
+    "uefi_elf_sha256": "6eefa5c1c47f2fd0b34cbc2c9aaa1afa4322246263c6d46ae765ae2d1d6c7dbd",
+    "vendor_boot_sha256": "d2dcda9684504bdb445f8085b37542ec0bf90938ed99e7e95dafeb5e33683c77",
+    "android_dtb_model": null,
+    "android_dtb_sha256": "970d514ef369aa809133db11f7e37c1d5a5e9562b348e22801c0de336ad722ad",
+    "expected_raw_files_count": 72,
+    "dxe_guids": {
+      "QcomPkg/Drivers/Smp2pDxe/Smp2pDxe.inf": "23f4e10e-3050-4073-b94c-b80d7ebc959e",
+      "QcomPkg/Drivers/RscDxe/RscDxe.inf": "ea888df7-d431-44af-844c-7b29390f2758",
+      "QcomPkg/Drivers/TzDxe/ScmDxeCompat.inf": "4b4973ee-401b-4f36-a6a9-533dfccdfc33",
+      "QcomPkg/Drivers/TzDxe/TzDxeLA.inf": "cf6dfc66-14ab-4e13-84db-9c02912d1404",
+      "QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf": "41ebb6a6-2c19-4c02-841d-848ce004a282",
+      "QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf": "4bce7f36-428e-4393-99e3-7e0844404dba",
+      "QcomPkg/Drivers/VerifiedBootDxe/VerifiedBootDxe.inf": "fd975fb5-92c3-40b3-b05c-9c434326ab64",
+      "QcomPkg/Drivers/FvUtilsDxe/FvUtilsDxe.inf": "16ae0290-fd71-4e89-8fe1-39a838cb538d"
+    },
+    "patched_dxe_sha256": {
+      "UFSDxe": "3b63e65533ff8bfeca3e4c3b47de0174d788fee70b1077e2e51fac4021350872",
+      "UsbConfigDxe": "2db03813f4198e8183b5aa5eb99bcc6d57cc0689b9f91768802ca2c05acf7097",
+      "ClockDxe": "e6a924e8d294548b7e70ff83e2216e40262710af2a5e5816b546c8989b1e9994",
+      "PmicDxe": "29d990b2924bdf8079da2dbcc29cc70927e3958ecfb26433f8d7b29ee969786f",
+      "QcomChargerDxe": "17b62d204e77d9ce7c3b65e3e668e6c36add01587d6203dfb068d2b8eebbf0ba",
+      "QcomWDogDxe": "a46318a52aa819d6711c4d418a6886effb8843b91aa2dc1788a6808604d664a3",
+      "SPMIDxe": "92d56a018f295fb78e75aee272b27ea1e70466996c8d92194a9d088a95377562"
+    }
+  },
+  "verify": {
+    "expected_resolution": [
+      1440,
+      3200
+    ],
+    "smbios_tokens": [
+      "Xiaomi",
+      "Xiaomi 14 Ultra",
+      "aurora"
+    ],
+    "abl_product": "aurora",
+    "banner_model": "Xiaomi 14 Ultra",
+    "local_extracted_dir": null,
+    "omitted_dxe_guids": [
+      "7942a7eb-b7d5-4e2e-b908-831e4de55b58",
+      "3cf7f36e-5a97-496a-bb4b-d4f9937fa311"
+    ],
+    "required_dxe_guids": {},
+    "required_raw_files": [
+      "Panel_N1_42_02_0a_ltpo_dsc_cmd.xml"
+    ],
+    "apriori_order": [],
+    "dxe_binary_patches": {
+      "UFSDxe": [
+        [
+          "0x0B008",
+          "210080d2db060094"
+        ],
+        [
+          "0x12164",
+          "e00313aa0100805259fcff9703000014"
+        ],
+        [
+          "0x1A4B0",
+          "00008052c0035fd6"
+        ]
+      ],
+      "UsbConfigDxe": [
+        [
+          "0x041E8",
+          "96000014"
+        ],
+        [
+          "0x0561C",
+          "0d000014"
+        ]
+      ],
+      "ClockDxe": [
+        [
+          "0xA6F4",
+          "000080d2c0035fd6"
+        ]
+      ],
+      "PmicDxe": [
+        [
+          "0x143EC",
+          "00008052c0035fd6"
+        ],
+        [
+          "0x1DAB4",
+          "00008052c0035fd6"
+        ]
+      ],
+      "QcomChargerDxe": [
+        [
+          "0x8684",
+          "88008052080000b9e0031faac0035fd6"
+        ],
+        [
+          "0xE454",
+          "086a9852080000b9e0031faac0035fd6"
+        ],
+        [
+          "0xEBC0",
+          "e0031faa"
+        ],
+        [
+          "0xEBC8",
+          "22038052"
+        ]
+      ],
+      "QcomWDogDxe": [
+        [
+          "0x022A4",
+          "00008052c0035fd6"
+        ]
+      ],
+      "SPMIDxe": [
+        [
+          "0x0154C",
+          "00008052c0035fd6"
+        ],
+        [
+          "0x02E58",
+          "00008052c0035fd6"
+        ]
+      ]
+    },
+    "memory_map_checks": [
+      {
+        "name": "UEFI FD",
+        "addr": "0xFF300000",
+        "length": "0x00400000"
+      },
+      {
+        "name": "FD Reserved I",
+        "addr": "0xA7000000",
+        "length": "0x00400000"
+      },
+      {
+        "name": "DXE Heap",
+        "addr": "0xB8000000",
+        "length": "0x1BA00000"
+      },
+      {
+        "name": "Kernel Log",
+        "addr": "0xF9000000",
+        "length": "0x00200000"
+      },
+      {
+        "name": "Display Reserved",
+        "addr": "0xFC400000",
+        "length": "0x02B00000"
+      }
+    ],
+    "sec_finder_token": "PakalaSecFinder",
+    "dload_cookie_addr": "0x01FD9000",
+    "check_bds_linuxloader_only": true,
+    "check_sec_finder_unit": false,
+    "check_gpt4_templates": false,
+    "top_safe_area_px": 120
+  },
+  "release": {
+    "include_gpt_tool": false,
+    "generate_update_json": true
+  },
+  "_comment": "Xiaomi 14 Ultra (aurora) OS4.0.2.0.XNACNXM PABL-FB adaptation"
+}
